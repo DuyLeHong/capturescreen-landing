@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capture Screen – Screenshot & Screen Recorder for Android</title>
+<meta name="description" content="Capture Screen: one-tap screenshot, scrolling screenshot, screen recorder with audio and facecam, photo editor, trim, compress and GIF. Free for Android.">
+<meta property="og:title" content="Capture Screen – Screenshot & Screen Recorder">
+<meta property="og:description" content="Capture, record, edit and share from any app with a single tap.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+:root{
+  --blue:#1677ff;--blue-d:#0b55c8;--blue-l:#4aa3ff;--red:#ff4d4f;
+  --bg:#f5f8ff;--card:#ffffff;--text:#0f1b2d;--muted:#56637a;--line:#e2e9f5;
+  --shadow:0 10px 30px rgba(16,60,140,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0b1220;--card:#131c2e;--text:#eef3fb;--muted:#9fb0c9;--line:#22304a;--shadow:0 10px 30px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.55;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Helvetica Neue",Arial,"Noto Sans Arabic","Noto Sans Thai","Noto Sans Devanagari","Noto Sans Bengali","Noto Sans CJK SC",sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;margin-inline-end:auto}
+.brand img{width:38px;height:38px;border-radius:10px}
+.brand span{white-space:nowrap}
+select{font:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;max-width:150px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#0f1b2d;color:#fff;border-radius:14px;padding:12px 20px;font-weight:600;font-size:16px;box-shadow:var(--shadow);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.sm{padding:8px 14px;font-size:14px;border-radius:10px;box-shadow:none}
+.btn.light{background:#fff;color:#0b55c8}
+@media (max-width:560px){.bar .btn.sm{display:none}}
+
+/* hero */
+.hero{background:linear-gradient(135deg,var(--blue-l),var(--blue) 45%,var(--blue-d));color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:64px}
+.hero .icon{width:96px;height:96px;border-radius:22px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.12;margin:22px 0 14px;letter-spacing:-.02em}
+.hero p.sub{font-size:clamp(17px,2.2vw,21px);margin:0 0 26px;opacity:.95;max-width:520px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px;padding:0;list-style:none}
+.chips li{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+.free{display:block;margin-top:12px;font-size:14px;opacity:.9}
+
+/* phone mockup */
+.phone{justify-self:center;width:250px;height:510px;border-radius:38px;background:#0c1424;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.35);position:relative}
+.screen{width:100%;height:100%;border-radius:29px;background:linear-gradient(160deg,#eaf2ff,#cfe0ff);position:relative;overflow:hidden;direction:ltr}
+.pill{position:absolute;top:44px;left:12px;background:#1d2533;color:#fff;border-radius:999px;padding:7px 12px;display:flex;align-items:center;gap:9px;font:600 13px ui-monospace,Menlo,monospace}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.pill i{display:block;width:10px;height:10px;background:#ff7a7a;border-radius:2px}
+.pill b{display:block;width:3px;height:11px;background:#fff;box-shadow:6px 0 0 #fff;margin-inline-end:6px}
+.bubble{position:absolute;top:150px;left:-6px;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#ff7a7a,#ff3d5a);display:grid;place-items:center;box-shadow:0 6px 14px rgba(255,61,90,.45)}
+.bubble svg{width:22px;height:22px;stroke:#fff}
+.rows{position:absolute;top:100px;left:60px;right:16px}
+.rows span{display:block;height:10px;border-radius:5px;background:rgba(22,119,255,.22);margin-bottom:10px}
+.rows span:nth-child(2){width:70%}.rows span:nth-child(4){width:55%}
+.tile{position:absolute;left:60px;right:16px;top:190px;height:96px;border-radius:14px;background:linear-gradient(135deg,#4aa3ff,#1677ff)}
+.cam{position:absolute;right:12px;bottom:120px;width:74px;height:98px;border-radius:12px;background:#22304a;border:2px solid #fff;display:grid;place-items:center}
+.cam svg{width:40px;height:40px;stroke:#9fb0c9}
+.card{position:absolute;left:14px;bottom:18px;width:92px;height:128px;border-radius:12px;background:#1d2533;padding:5px;box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.card div{height:92px;border-radius:8px;background:linear-gradient(160deg,#eaf2ff,#9cc4ff)}
+.card p{margin:6px 0 0;display:flex;justify-content:space-around}
+.card p u{width:12px;height:12px;border-radius:3px;background:#fff;opacity:.85}
+
+/* sections */
+section{padding:64px 0}
+h2{font-size:clamp(24px,3.4vw,34px);margin:0 0 32px;text-align:center;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.feat .ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue-l),var(--blue));margin-bottom:14px}
+.feat:nth-child(4) .ic,.feat:nth-child(5) .ic,.feat:nth-child(6) .ic{background:linear-gradient(135deg,#ff8a8a,var(--red))}
+.feat svg{width:24px;height:24px;stroke:#fff}
+svg.s{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.feat h3{margin:0 0 6px;font-size:17px}
+.feat p{margin:0;color:var(--muted);font-size:15px}
+.private{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.private p{max-width:640px;margin:0 auto;color:var(--muted);font-size:18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;font-size:16px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:12px}
+.final{background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;text-align:center}
+.final img{width:84px;height:84px;border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.final h2{margin:18px 0 24px}
+footer{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:13px}
+footer p{max-width:640px;margin:0 auto 8px}
+.mail{display:inline-flex;align-items:center;gap:8px;color:var(--blue);font-weight:600;font-size:15px;padding:6px 0}
+.mail:hover{text-decoration:underline}
+.mail svg{width:18px;height:18px;stroke:currentColor}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:44px;padding-bottom:44px}
+  .hero p.sub{margin-inline:auto}.chips{justify-content:center}
+}
+@media (max-width:560px){
+  .grid,.steps{grid-template-columns:1fr}
+  section{padding:44px 0}
+  .phone{width:220px;height:450px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top"><img src="icon.png" alt="Capture Screen icon"><span>Capture Screen</span></a>
+    <select id="lang" aria-label="Language"></select>
+    <a class="btn sm play" href="https://play.google.com/store/apps/details?id=com.app.capturescreen688" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="#fff"><path d="M4 2.5v19l16-9.5z"/></svg><span>Google Play</span></a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <img class="icon" src="icon.png" alt="Capture Screen">
+        <h1 data-i="0">Screenshot & Screen Recorder</h1>
+        <p class="sub" data-i="1">Capture, record, edit and share from any app with a single tap.</p>
+        <ul class="chips"><li data-i="3">No root</li><li data-i="4">No watermark</li><li data-i="5">No time limit</li></ul>
+        <a class="btn light play" href="https://play.google.com/store/apps/details?id=com.app.capturescreen688" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="#0b55c8"><path d="M4 2.5v19l16-9.5z"/></svg><span data-i="2">Get it on Google Play</span></a>
+        <span class="free" data-i="31">Free for Android</span>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="screen">
+          <div class="pill"><span class="dot"></span>00:12<b></b><i></i></div>
+          <div class="rows"><span></span><span></span><span></span><span></span></div>
+          <div class="tile"></div>
+          <div class="bubble"><svg class="s" viewBox="0 0 24 24"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
+          <div class="cam"><svg class="s" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+          <div class="card"><div></div><p><u></u><u></u><u></u></p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i="6">Everything you need to capture your screen</h2>
+      <div class="grid">
+        <div class="feat"><div class="ic"><svg class="s" viewBox="0 0 24 24"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div><h3 data-i="7"></h3><p data-i="8"></p></div>
+        <div class="feat"><div class="ic"><svg class="s" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 8v8m-3-3 3 3 3-3"/></svg></div><h3 data-i="9"></h3><p data-i="10"></p></div>
+        <div class="feat"><div class="ic"><svg class="s" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></div><h3 data-i="11"></h3><p data-i="12"></p></div>
+        <div class="feat"><div class="ic"><svg class="s" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></div><h3 data-i="13"></h3><p data-i="14"></p></div>
+        <div class="feat"><div class="ic"><svg class="s" viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3 data-i="15"></h3><p data-i="16"></p></div>
+        <div class="feat"><div class="ic"><svg class="s" viewBox="0 0 24 24"><path d="M14 5l5 5L9 20H4v-5z"/><path d="M12 7l5 5"/></svg></div><h3 data-i="17"></h3><p data-i="18"></p></div>
+        <div class="feat"><div class="ic"><svg class="s" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></div><h3 data-i="19"></h3><p data-i="20"></p></div>
+        <div class="feat"><div class="ic"><svg class="s" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5 20 18M8 15.5 20 6"/></svg></div><h3 data-i="21"></h3><p data-i="22"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="private">
+    <div class="wrap"><h2 data-i="23">Simple and private</h2><p data-i="24"></p></div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2 data-i="25">How it works</h2>
+      <ol class="steps"><li data-i="26"></li><li data-i="27"></li><li data-i="28"></li></ol>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <img src="icon.png" alt="">
+      <h2 data-i="29">Start capturing now</h2>
+      <a class="btn light play" href="https://play.google.com/store/apps/details?id=com.app.capturescreen688" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="#0b55c8"><path d="M4 2.5v19l16-9.5z"/></svg><span data-i="2">Get it on Google Play</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i="30"></p>
+    <p><a class="mail" href="mailto:support@hdpsolutions.com"><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span dir="ltr">support@hdpsolutions.com</span></a></p>
+    <p>© <span id="yr"></span> Capture Screen · Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </div>
+</footer>
+
+<script>
+var PLAY="https://play.google.com/store/apps/details?id=com.app.capturescreen688";
+var NAMES={en:"English",es:"Español",fr:"Français",de:"Deutsch",it:"Italiano",pt:"Português",ru:"Русский",uk:"Українська",pl:"Polski",nl:"Nederlands",sv:"Svenska",cs:"Čeština",ro:"Română",el:"Ελληνικά",tr:"Türkçe",ar:"العربية",fa:"فارسی",he:"עברית",ur:"اردو",hi:"हिन्दी",bn:"বাংলা",id:"Bahasa Indonesia",ms:"Bahasa Melayu",fil:"Filipino",vi:"Tiếng Việt",th:"ไทย","zh-CN":"简体中文","zh-TW":"繁體中文",ja:"日本語",ko:"한국어"};
+var RTL={ar:1,fa:1,he:1,ur:1};
+var T={
+en:["Screenshot & Screen Recorder","Capture, record, edit and share from any app with a single tap.","Get it on Google Play","No root","No watermark","No time limit","Everything you need to capture your screen","One-tap screenshot","Floating button, notification, Quick Settings tile, widget or a shake.","Scrolling screenshot","Save a long page, chat or article as one tall image.","Region capture","Drag to capture only the part of the screen you need.","Screen recorder with audio","Microphone, internal audio or both, up to 60 fps.","Facecam","Show the front camera in a small window while you record.","Draw on screen","Highlight what matters while recording.","Photo editor","Blur private info, add arrows, numbered steps and text, copy text with OCR.","Video tools","Trim, compress and convert clips to GIF.","Simple and private","No account, no sign-up, no access to your photos. Your captures stay on your device.","How it works","Open the app and turn on the floating button.","Tap it to take a screenshot, hold it to open the menu.","Edit, trim and share right from the preview.","Start capturing now","Some apps, such as banking or streaming apps, block screenshots and recording to protect their content.","Free for Android"],
+es:["Captura de pantalla y grabador de pantalla","Captura, graba, edita y comparte desde cualquier app con un solo toque.","Disponible en Google Play","Sin root","Sin marca de agua","Sin límite de tiempo","Todo lo que necesitas para capturar tu pantalla","Captura con un toque","Botón flotante, notificación, ajustes rápidos, widget o agitando el teléfono.","Captura con desplazamiento","Guarda una página, un chat o un artículo largo en una sola imagen.","Captura de área","Arrastra para capturar solo la parte de la pantalla que necesitas.","Grabador de pantalla con audio","Micrófono, audio interno o ambos, hasta 60 fps.","Facecam","Muestra la cámara frontal en una ventana pequeña mientras grabas.","Dibuja en la pantalla","Resalta lo importante mientras grabas.","Editor de fotos","Difumina datos privados, añade flechas, pasos numerados y texto, copia texto con OCR.","Herramientas de vídeo","Recorta, comprime y convierte clips en GIF.","Sencilla y privada","Sin cuenta, sin registro, sin acceso a tus fotos. Tus capturas se quedan en tu dispositivo.","Cómo funciona","Abre la app y activa el botón flotante.","Tócalo para hacer una captura; mantenlo pulsado para abrir el menú.","Edita, recorta y comparte desde la vista previa.","Empieza a capturar ahora","Algunas apps, como las de banca o streaming, bloquean las capturas y la grabación para proteger su contenido.","Gratis para Android"],
+fr:["Capture d'écran et enregistreur d'écran","Capturez, enregistrez, modifiez et partagez depuis n'importe quelle appli, en un seul geste.","Disponible sur Google Play","Sans root","Sans filigrane","Sans limite de durée","Tout ce qu'il faut pour capturer votre écran","Capture en un appui","Bouton flottant, notification, réglages rapides, widget ou secousse.","Capture défilante","Enregistrez une longue page, une conversation ou un article en une seule image.","Capture d'une zone","Faites glisser pour ne capturer que la partie utile de l'écran.","Enregistreur d'écran avec son","Micro, son interne ou les deux, jusqu'à 60 ips.","Facecam","Affichez la caméra frontale dans une petite fenêtre pendant l'enregistrement.","Dessin à l'écran","Mettez en avant l'essentiel pendant l'enregistrement.","Éditeur photo","Floutez les infos privées, ajoutez flèches, étapes numérotées et texte, copiez le texte avec l'OCR.","Outils vidéo","Coupez, compressez et convertissez vos clips en GIF.","Simple et privée","Sans compte, sans inscription, sans accès à vos photos. Vos captures restent sur votre appareil.","Comment ça marche","Ouvrez l'appli et activez le bouton flottant.","Appuyez pour capturer, maintenez pour ouvrir le menu.","Modifiez, coupez et partagez depuis l'aperçu.","Commencez à capturer","Certaines applis, comme les applis bancaires ou de streaming, bloquent les captures et l'enregistrement pour protéger leur contenu.","Gratuit pour Android"],
+de:["Screenshot & Bildschirmrekorder","Aufnehmen, bearbeiten und teilen – aus jeder App mit nur einem Tipp.","Jetzt bei Google Play","Kein Root","Kein Wasserzeichen","Kein Zeitlimit","Alles, was du für Bildschirmaufnahmen brauchst","Screenshot mit einem Tipp","Schwebende Schaltfläche, Benachrichtigung, Schnelleinstellungen, Widget oder Schütteln.","Scroll-Screenshot","Lange Seiten, Chats oder Artikel als ein einziges Bild speichern.","Bereich aufnehmen","Durch Ziehen nur den gewünschten Teil des Bildschirms aufnehmen.","Bildschirmrekorder mit Ton","Mikrofon, internes Audio oder beides, bis zu 60 fps.","Facecam","Die Frontkamera während der Aufnahme in einem kleinen Fenster zeigen.","Auf dem Bildschirm zeichnen","Wichtiges während der Aufnahme hervorheben.","Foto-Editor","Privates verpixeln, Pfeile, nummerierte Schritte und Text hinzufügen, Text per OCR kopieren.","Video-Werkzeuge","Kürzen, komprimieren und Clips in GIFs umwandeln.","Einfach und privat","Kein Konto, keine Registrierung, kein Zugriff auf deine Fotos. Deine Aufnahmen bleiben auf deinem Gerät.","So funktioniert es","App öffnen und die schwebende Schaltfläche einschalten.","Tippen für einen Screenshot, gedrückt halten für das Menü.","Direkt in der Vorschau bearbeiten, kürzen und teilen.","Jetzt loslegen","Manche Apps, etwa Banking- oder Streaming-Apps, blockieren Screenshots und Aufnahmen, um ihre Inhalte zu schützen.","Kostenlos für Android"],
+it:["Screenshot e registratore schermo","Cattura, registra, modifica e condividi da qualsiasi app con un solo tocco.","Disponibile su Google Play","Senza root","Senza filigrana","Senza limiti di tempo","Tutto ciò che serve per catturare lo schermo","Screenshot con un tocco","Pulsante flottante, notifica, impostazioni rapide, widget o scuotendo il telefono.","Screenshot con scorrimento","Salva una pagina, una chat o un articolo lungo in un'unica immagine.","Cattura di un'area","Trascina per catturare solo la parte di schermo che ti serve.","Registratore schermo con audio","Microfono, audio interno o entrambi, fino a 60 fps.","Facecam","Mostra la fotocamera frontale in una piccola finestra mentre registri.","Disegna sullo schermo","Evidenzia ciò che conta durante la registrazione.","Editor di foto","Sfoca i dati privati, aggiungi frecce, passaggi numerati e testo, copia il testo con l'OCR.","Strumenti video","Taglia, comprimi e converti le clip in GIF.","Semplice e riservata","Niente account, niente registrazione, nessun accesso alle tue foto. Le catture restano sul tuo dispositivo.","Come funziona","Apri l'app e attiva il pulsante flottante.","Toccalo per uno screenshot, tienilo premuto per aprire il menu.","Modifica, taglia e condividi dall'anteprima.","Inizia subito","Alcune app, come quelle bancarie o di streaming, bloccano screenshot e registrazioni per proteggere i propri contenuti.","Gratis per Android"],
+pt:["Captura de tela e gravador de tela","Capture, grave, edite e compartilhe de qualquer app com um toque.","Disponível no Google Play","Sem root","Sem marca d'água","Sem limite de tempo","Tudo o que você precisa para capturar a tela","Print com um toque","Botão flutuante, notificação, configurações rápidas, widget ou agitando o telefone.","Captura com rolagem","Salve uma página, conversa ou artigo longo em uma única imagem.","Captura de área","Arraste para capturar só a parte da tela de que precisa.","Gravador de tela com áudio","Microfone, áudio interno ou os dois, até 60 fps.","Facecam","Mostre a câmera frontal em uma janela pequena enquanto grava.","Desenhe na tela","Destaque o que importa durante a gravação.","Editor de fotos","Desfoque dados privados, adicione setas, passos numerados e texto, copie texto com OCR.","Ferramentas de vídeo","Corte, comprima e converta clipes em GIF.","Simples e privado","Sem conta, sem cadastro, sem acesso às suas fotos. Suas capturas ficam no seu dispositivo.","Como funciona","Abra o app e ative o botão flutuante.","Toque para tirar um print; mantenha pressionado para abrir o menu.","Edite, corte e compartilhe direto da pré-visualização.","Comece a capturar agora","Alguns apps, como os de banco ou streaming, bloqueiam capturas e gravações para proteger o conteúdo.","Grátis para Android"],
+ru:["Скриншот и запись экрана","Снимайте, записывайте, редактируйте и делитесь из любого приложения одним касанием.","Доступно в Google Play","Без root","Без водяного знака","Без ограничения времени","Всё, что нужно для захвата экрана","Скриншот одним касанием","Плавающая кнопка, уведомление, быстрые настройки, виджет или встряхивание.","Скриншот с прокруткой","Сохраните длинную страницу, чат или статью одним изображением.","Снимок области","Выделите только нужную часть экрана.","Запись экрана со звуком","Микрофон, внутренний звук или оба сразу, до 60 кадров/с.","Facecam","Показывайте фронтальную камеру в маленьком окне во время записи.","Рисование на экране","Выделяйте главное прямо во время записи.","Фоторедактор","Размытие личных данных, стрелки, нумерованные шаги, текст и распознавание текста (OCR).","Инструменты для видео","Обрезка, сжатие и преобразование в GIF.","Просто и приватно","Без аккаунта, без регистрации, без доступа к вашим фото. Снимки остаются на устройстве.","Как это работает","Откройте приложение и включите плавающую кнопку.","Коснитесь её, чтобы сделать скриншот; удерживайте, чтобы открыть меню.","Редактируйте, обрезайте и делитесь прямо из предпросмотра.","Начните прямо сейчас","Некоторые приложения, например банковские или стриминговые, блокируют скриншоты и запись для защиты контента.","Бесплатно для Android"],
+uk:["Знімок екрана та запис екрана","Знімайте, записуйте, редагуйте й діліться з будь-якого застосунку одним дотиком.","Доступно в Google Play","Без root","Без водяного знака","Без обмеження часу","Усе потрібне для захоплення екрана","Знімок одним дотиком","Плаваюча кнопка, сповіщення, швидкі налаштування, віджет або струшування.","Знімок із прокручуванням","Збережіть довгу сторінку, чат або статтю одним зображенням.","Знімок області","Виділіть лише потрібну частину екрана.","Запис екрана зі звуком","Мікрофон, внутрішній звук або обидва, до 60 кадрів/с.","Facecam","Показуйте фронтальну камеру в маленькому вікні під час запису.","Малювання на екрані","Виділяйте головне просто під час запису.","Фоторедактор","Розмиття приватних даних, стрілки, нумеровані кроки, текст і розпізнавання тексту (OCR).","Інструменти для відео","Обрізання, стиснення та перетворення на GIF.","Просто й приватно","Без облікового запису, без реєстрації, без доступу до ваших фото. Знімки залишаються на пристрої.","Як це працює","Відкрийте застосунок і ввімкніть плаваючу кнопку.","Торкніться її, щоб зробити знімок; утримуйте, щоб відкрити меню.","Редагуйте, обрізайте й діліться просто з попереднього перегляду.","Почніть просто зараз","Деякі застосунки, наприклад банківські чи стримінгові, блокують знімки та запис для захисту вмісту.","Безкоштовно для Android"],
+pl:["Zrzut ekranu i nagrywanie ekranu","Rób zrzuty, nagrywaj, edytuj i udostępniaj z dowolnej aplikacji jednym dotknięciem.","Pobierz z Google Play","Bez roota","Bez znaku wodnego","Bez limitu czasu","Wszystko, czego potrzebujesz do przechwytywania ekranu","Zrzut jednym dotknięciem","Pływający przycisk, powiadomienie, szybkie ustawienia, widżet lub potrząśnięcie.","Przewijany zrzut ekranu","Zapisz długą stronę, rozmowę lub artykuł jako jeden obraz.","Zrzut obszaru","Przeciągnij, aby przechwycić tylko potrzebną część ekranu.","Nagrywanie ekranu z dźwiękiem","Mikrofon, dźwięk wewnętrzny lub oba, do 60 kl./s.","Facecam","Pokaż przednią kamerę w małym oknie podczas nagrywania.","Rysowanie po ekranie","Wyróżnij to, co ważne, podczas nagrywania.","Edytor zdjęć","Rozmyj prywatne dane, dodaj strzałki, numerowane kroki i tekst, kopiuj tekst dzięki OCR.","Narzędzia wideo","Przycinaj, kompresuj i zamieniaj klipy na GIF.","Prosto i prywatnie","Bez konta, bez rejestracji, bez dostępu do Twoich zdjęć. Pliki zostają na Twoim urządzeniu.","Jak to działa","Otwórz aplikację i włącz pływający przycisk.","Dotknij, aby zrobić zrzut; przytrzymaj, aby otworzyć menu.","Edytuj, przycinaj i udostępniaj prosto z podglądu.","Zacznij już teraz","Niektóre aplikacje, np. bankowe lub streamingowe, blokują zrzuty i nagrywanie, aby chronić swoje treści.","Za darmo na Androida"],
+nl:["Screenshot & schermrecorder","Leg vast, neem op, bewerk en deel vanuit elke app met één tik.","Download via Google Play","Geen root","Geen watermerk","Geen tijdslimiet","Alles wat je nodig hebt om je scherm vast te leggen","Screenshot met één tik","Zwevende knop, melding, snelle instellingen, widget of schudden.","Scrollende screenshot","Bewaar een lange pagina, chat of artikel als één afbeelding.","Gebied vastleggen","Sleep om alleen het deel van het scherm vast te leggen dat je nodig hebt.","Schermrecorder met geluid","Microfoon, interne audio of beide, tot 60 fps.","Facecam","Toon de camera aan de voorzijde in een klein venster tijdens het opnemen.","Tekenen op het scherm","Benadruk wat belangrijk is tijdens het opnemen.","Foto-editor","Vervaag privégegevens, voeg pijlen, genummerde stappen en tekst toe, kopieer tekst met OCR.","Videotools","Inkorten, comprimeren en clips omzetten naar GIF.","Eenvoudig en privé","Geen account, geen registratie, geen toegang tot je foto's. Je opnames blijven op je apparaat.","Zo werkt het","Open de app en zet de zwevende knop aan.","Tik voor een screenshot, houd ingedrukt om het menu te openen.","Bewerk, kort in en deel direct vanuit het voorbeeld.","Begin nu met vastleggen","Sommige apps, zoals bank- of streaming-apps, blokkeren screenshots en opnames om hun inhoud te beschermen.","Gratis voor Android"],
+sv:["Skärmbild & skärminspelare","Fånga, spela in, redigera och dela från vilken app som helst med ett tryck.","Hämta på Google Play","Ingen root","Ingen vattenstämpel","Ingen tidsgräns","Allt du behöver för att fånga skärmen","Skärmbild med ett tryck","Flytande knapp, avisering, snabbinställningar, widget eller skakning.","Rullande skärmbild","Spara en lång sida, chatt eller artikel som en enda bild.","Fånga ett område","Dra för att bara fånga den del av skärmen du behöver.","Skärminspelare med ljud","Mikrofon, internt ljud eller båda, upp till 60 fps.","Facecam","Visa frontkameran i ett litet fönster medan du spelar in.","Rita på skärmen","Lyft fram det viktiga medan du spelar in.","Fotoredigerare","Sudda privat information, lägg till pilar, numrerade steg och text, kopiera text med OCR.","Videoverktyg","Klipp, komprimera och gör om klipp till GIF.","Enkelt och privat","Inget konto, ingen registrering, ingen åtkomst till dina foton. Allt sparas på din enhet.","Så fungerar det","Öppna appen och slå på den flytande knappen.","Tryck för en skärmbild, håll in för att öppna menyn.","Redigera, klipp och dela direkt från förhandsvisningen.","Börja fånga nu","Vissa appar, till exempel bank- eller streamingappar, blockerar skärmbilder och inspelning för att skydda sitt innehåll.","Gratis för Android"],
+cs:["Snímek obrazovky a záznam obrazovky","Zachyťte, nahrajte, upravte a sdílejte z jakékoli aplikace jediným klepnutím.","Stáhnout na Google Play","Bez rootu","Bez vodoznaku","Bez časového limitu","Vše, co potřebujete k zachycení obrazovky","Snímek jedním klepnutím","Plovoucí tlačítko, oznámení, rychlé nastavení, widget nebo zatřesení.","Snímek s posouváním","Uložte dlouhou stránku, konverzaci nebo článek jako jeden obrázek.","Snímek oblasti","Tažením zachyťte jen tu část obrazovky, kterou potřebujete.","Záznam obrazovky se zvukem","Mikrofon, interní zvuk nebo obojí, až 60 fps.","Facecam","Zobrazte přední kameru v malém okně během nahrávání.","Kreslení na obrazovku","Zvýrazněte to důležité během nahrávání.","Editor fotek","Rozmažte soukromé údaje, přidejte šipky, číslované kroky a text, kopírujte text pomocí OCR.","Nástroje pro video","Zkraťte, zkomprimujte a převeďte klipy na GIF.","Jednoduché a soukromé","Bez účtu, bez registrace, bez přístupu k vašim fotkám. Vše zůstává ve vašem zařízení.","Jak to funguje","Otevřete aplikaci a zapněte plovoucí tlačítko.","Klepnutím pořídíte snímek, podržením otevřete nabídku.","Upravujte, zkracujte a sdílejte přímo z náhledu.","Začněte hned","Některé aplikace, například bankovní nebo streamovací, blokují snímky a nahrávání, aby chránily svůj obsah.","Zdarma pro Android"],
+ro:["Captură de ecran și înregistrare ecran","Capturează, înregistrează, editează și distribuie din orice aplicație, cu o singură atingere.","Disponibil în Google Play","Fără root","Fără filigran","Fără limită de timp","Tot ce ai nevoie pentru a-ți captura ecranul","Captură cu o atingere","Buton flotant, notificare, setări rapide, widget sau scuturare.","Captură cu derulare","Salvează o pagină, o conversație sau un articol lung într-o singură imagine.","Captură de zonă","Trage pentru a captura doar partea de ecran de care ai nevoie.","Înregistrare ecran cu sunet","Microfon, sunet intern sau ambele, până la 60 fps.","Facecam","Afișează camera frontală într-o fereastră mică în timp ce înregistrezi.","Desenează pe ecran","Evidențiază ce contează în timpul înregistrării.","Editor foto","Estompează datele private, adaugă săgeți, pași numerotați și text, copiază textul cu OCR.","Instrumente video","Decupează, comprimă și convertește clipuri în GIF.","Simplu și privat","Fără cont, fără înregistrare, fără acces la fotografiile tale. Capturile rămân pe dispozitiv.","Cum funcționează","Deschide aplicația și activează butonul flotant.","Atinge-l pentru o captură, ține apăsat pentru a deschide meniul.","Editează, decupează și distribuie direct din previzualizare.","Începe acum","Unele aplicații, cum ar fi cele bancare sau de streaming, blochează capturile și înregistrarea pentru a-și proteja conținutul.","Gratuit pentru Android"],
+el:["Στιγμιότυπο και εγγραφή οθόνης","Καταγράψτε, επεξεργαστείτε και μοιραστείτε από οποιαδήποτε εφαρμογή με ένα άγγιγμα.","Αποκτήστε το στο Google Play","Χωρίς root","Χωρίς υδατογράφημα","Χωρίς όριο χρόνου","Όλα όσα χρειάζεστε για την καταγραφή της οθόνης","Στιγμιότυπο με ένα άγγιγμα","Αιωρούμενο κουμπί, ειδοποίηση, γρήγορες ρυθμίσεις, widget ή κούνημα.","Στιγμιότυπο με κύλιση","Αποθηκεύστε μια μεγάλη σελίδα, συνομιλία ή άρθρο ως μία εικόνα.","Λήψη περιοχής","Σύρετε για να καταγράψετε μόνο το τμήμα της οθόνης που χρειάζεστε.","Εγγραφή οθόνης με ήχο","Μικρόφωνο, εσωτερικός ήχος ή και τα δύο, έως 60 fps.","Facecam","Εμφανίστε την μπροστινή κάμερα σε μικρό παράθυρο κατά την εγγραφή.","Σχεδίαση στην οθόνη","Τονίστε ό,τι έχει σημασία κατά την εγγραφή.","Επεξεργασία φωτογραφιών","Θολώστε προσωπικά στοιχεία, προσθέστε βέλη, αριθμημένα βήματα και κείμενο, αντιγράψτε κείμενο με OCR.","Εργαλεία βίντεο","Περικοπή, συμπίεση και μετατροπή σε GIF.","Απλό και ιδιωτικό","Χωρίς λογαριασμό, χωρίς εγγραφή, χωρίς πρόσβαση στις φωτογραφίες σας. Όλα μένουν στη συσκευή σας.","Πώς λειτουργεί","Ανοίξτε την εφαρμογή και ενεργοποιήστε το αιωρούμενο κουμπί.","Πατήστε για στιγμιότυπο, κρατήστε πατημένο για το μενού.","Επεξεργαστείτε, περικόψτε και μοιραστείτε από την προεπισκόπηση.","Ξεκινήστε τώρα","Ορισμένες εφαρμογές, όπως τραπεζικές ή streaming, αποκλείουν τα στιγμιότυπα και την εγγραφή για να προστατεύσουν το περιεχόμενό τους.","Δωρεάν για Android"],
+tr:["Ekran Görüntüsü ve Ekran Kaydedici","Her uygulamadan tek dokunuşla yakalayın, kaydedin, düzenleyin ve paylaşın.","Google Play'den indirin","Root gerekmez","Filigran yok","Süre sınırı yok","Ekranınızı yakalamak için gereken her şey","Tek dokunuşla ekran görüntüsü","Kayan düğme, bildirim, hızlı ayarlar, widget veya sallama.","Kaydırmalı ekran görüntüsü","Uzun bir sayfayı, sohbeti veya makaleyi tek görsel olarak kaydedin.","Alan yakalama","Sürükleyerek ekranın yalnızca ihtiyacınız olan bölümünü yakalayın.","Sesli ekran kaydedici","Mikrofon, dahili ses veya ikisi birden, 60 fps'ye kadar.","Facecam","Kayıt sırasında ön kamerayı küçük bir pencerede gösterin.","Ekrana çizim","Kayıt sırasında önemli noktaları vurgulayın.","Fotoğraf düzenleyici","Özel bilgileri bulanıklaştırın, ok, numaralı adım ve metin ekleyin, OCR ile metni kopyalayın.","Video araçları","Kırpın, sıkıştırın ve klipleri GIF'e dönüştürün.","Basit ve gizli","Hesap yok, kayıt yok, fotoğraflarınıza erişim yok. Çekimleriniz cihazınızda kalır.","Nasıl çalışır","Uygulamayı açın ve kayan düğmeyi etkinleştirin.","Ekran görüntüsü için dokunun, menü için basılı tutun.","Önizlemeden düzenleyin, kırpın ve paylaşın.","Hemen başlayın","Bankacılık veya yayın uygulamaları gibi bazı uygulamalar içeriklerini korumak için ekran görüntüsünü ve kaydı engeller.","Android için ücretsiz"],
+ar:["لقطة شاشة ومسجل شاشة","التقط وسجّل وعدّل وشارك من أي تطبيق بضغطة واحدة.","احصل عليه من Google Play","بدون روت","بدون علامة مائية","بدون حد زمني","كل ما تحتاجه لالتقاط شاشتك","لقطة شاشة بضغطة واحدة","زر عائم أو إشعار أو الإعدادات السريعة أو أداة أو هز الهاتف.","لقطة شاشة بالتمرير","احفظ صفحة أو محادثة أو مقالة طويلة في صورة واحدة.","التقاط منطقة","اسحب لالتقاط الجزء الذي تحتاجه فقط من الشاشة.","مسجل شاشة مع الصوت","الميكروفون أو الصوت الداخلي أو كلاهما، حتى 60 إطارًا في الثانية.","كاميرا الوجه","اعرض الكاميرا الأمامية في نافذة صغيرة أثناء التسجيل.","الرسم على الشاشة","أبرز ما يهم أثناء التسجيل.","محرر الصور","موّه المعلومات الخاصة وأضف أسهمًا وخطوات مرقمة ونصوصًا وانسخ النص عبر OCR.","أدوات الفيديو","قص واضغط وحوّل المقاطع إلى GIF.","بسيط وخاص","بدون حساب، بدون تسجيل، بدون وصول إلى صورك. تبقى لقطاتك على جهازك.","كيف يعمل","افتح التطبيق وفعّل الزر العائم.","اضغط لالتقاط لقطة شاشة، واضغط مطولًا لفتح القائمة.","عدّل وقص وشارك مباشرة من المعاينة.","ابدأ الالتقاط الآن","بعض التطبيقات، مثل تطبيقات البنوك أو البث، تمنع لقطات الشاشة والتسجيل لحماية محتواها.","مجاني لأندرويد"],
+fa:["اسکرین‌شات و ضبط صفحه","با یک لمس از هر برنامه‌ای عکس بگیرید، ضبط کنید، ویرایش کنید و به اشتراک بگذارید.","دریافت از Google Play","بدون روت","بدون واترمارک","بدون محدودیت زمان","هر آنچه برای ثبت صفحه نیاز دارید","اسکرین‌شات با یک لمس","دکمهٔ شناور، اعلان، تنظیمات سریع، ابزارک یا تکان دادن گوشی.","اسکرین‌شات اسکرولی","یک صفحه، گفتگو یا مقالهٔ بلند را در یک تصویر ذخیره کنید.","ثبت یک ناحیه","با کشیدن انگشت فقط بخش موردنیاز صفحه را بگیرید.","ضبط صفحه با صدا","میکروفون، صدای داخلی یا هر دو، تا ۶۰ فریم بر ثانیه.","فیس‌کم","هنگام ضبط، دوربین جلو را در یک پنجرهٔ کوچک نشان دهید.","نقاشی روی صفحه","هنگام ضبط، نکته‌های مهم را برجسته کنید.","ویرایشگر عکس","اطلاعات خصوصی را محو کنید، فلش، مراحل شماره‌دار و متن اضافه کنید و با OCR متن را کپی کنید.","ابزارهای ویدیو","برش، فشرده‌سازی و تبدیل به GIF.","ساده و خصوصی","بدون حساب، بدون ثبت‌نام، بدون دسترسی به عکس‌های شما. فایل‌ها روی دستگاه شما می‌مانند.","روش کار","برنامه را باز کنید و دکمهٔ شناور را روشن کنید.","برای اسکرین‌شات لمس کنید و برای باز شدن منو نگه دارید.","از پیش‌نمایش ویرایش کنید، برش بزنید و به اشتراک بگذارید.","همین حالا شروع کنید","برخی برنامه‌ها، مانند برنامه‌های بانکی یا پخش ویدیو، برای محافظت از محتوا اسکرین‌شات و ضبط را مسدود می‌کنند.","رایگان برای اندروید"],
+he:["צילום מסך ומקליט מסך","צלמו, הקליטו, ערכו ושתפו מכל אפליקציה בלחיצה אחת.","להורדה ב-Google Play","ללא Root","ללא סימן מים","ללא הגבלת זמן","כל מה שצריך כדי לצלם את המסך","צילום מסך בלחיצה אחת","כפתור צף, התראה, הגדרות מהירות, ווידג'ט או נענוע.","צילום מסך בגלילה","שמרו דף, שיחה או כתבה ארוכים כתמונה אחת.","צילום אזור","גררו כדי לצלם רק את החלק שאתם צריכים.","מקליט מסך עם קול","מיקרופון, שמע פנימי או שניהם, עד 60 פריימים לשנייה.","Facecam","הציגו את המצלמה הקדמית בחלון קטן בזמן ההקלטה.","ציור על המסך","הדגישו את מה שחשוב בזמן ההקלטה.","עורך תמונות","טשטשו מידע פרטי, הוסיפו חצים, שלבים ממוספרים וטקסט, והעתיקו טקסט עם OCR.","כלי וידאו","חיתוך, דחיסה והמרה ל-GIF.","פשוטה ופרטית","ללא חשבון, ללא הרשמה, ללא גישה לתמונות שלכם. הצילומים נשארים במכשיר.","איך זה עובד","פתחו את האפליקציה והפעילו את הכפתור הצף.","הקישו לצילום מסך, לחצו לחיצה ארוכה לפתיחת התפריט.","ערכו, חתכו ושתפו ישירות מהתצוגה המקדימה.","התחילו לצלם עכשיו","אפליקציות מסוימות, כמו אפליקציות בנקאות או סטרימינג, חוסמות צילום והקלטת מסך כדי להגן על התוכן שלהן.","חינם לאנדרואיד"],
+ur:["اسکرین شاٹ اور اسکرین ریکارڈر","کسی بھی ایپ سے ایک ٹیپ میں کیپچر کریں، ریکارڈ کریں، ترمیم کریں اور شیئر کریں۔","Google Play سے حاصل کریں","روٹ کی ضرورت نہیں","واٹر مارک نہیں","وقت کی حد نہیں","اسکرین کیپچر کے لیے ہر ضروری چیز","ایک ٹیپ میں اسکرین شاٹ","فلوٹنگ بٹن، نوٹیفکیشن، فوری ترتیبات، ویجیٹ یا فون ہلا کر۔","اسکرولنگ اسکرین شاٹ","لمبا صفحہ، چیٹ یا مضمون ایک ہی تصویر میں محفوظ کریں۔","حصے کا کیپچر","گھسیٹ کر اسکرین کا صرف مطلوبہ حصہ کیپچر کریں۔","آواز کے ساتھ اسکرین ریکارڈر","مائیکروفون، اندرونی آواز یا دونوں، 60 fps تک۔","فیس کیم","ریکارڈنگ کے دوران فرنٹ کیمرا چھوٹی ونڈو میں دکھائیں۔","اسکرین پر ڈرا کریں","ریکارڈنگ کے دوران اہم چیزوں کو نمایاں کریں۔","فوٹو ایڈیٹر","نجی معلومات دھندلا کریں، تیر، نمبر والے مراحل اور متن شامل کریں، OCR سے متن کاپی کریں۔","ویڈیو ٹولز","ٹرم کریں، کمپریس کریں اور کلپس کو GIF میں بدلیں۔","آسان اور نجی","نہ اکاؤنٹ، نہ سائن اپ، نہ آپ کی تصاویر تک رسائی۔ آپ کے کیپچر آپ کے آلے پر رہتے ہیں۔","یہ کیسے کام کرتا ہے","ایپ کھولیں اور فلوٹنگ بٹن آن کریں۔","اسکرین شاٹ کے لیے ٹیپ کریں، مینو کھولنے کے لیے دبائے رکھیں۔","پیش منظر سے ہی ترمیم کریں، ٹرم کریں اور شیئر کریں۔","ابھی شروع کریں","کچھ ایپس، جیسے بینکنگ یا اسٹریمنگ ایپس، اپنے مواد کے تحفظ کے لیے اسکرین شاٹ اور ریکارڈنگ کو روکتی ہیں۔","اینڈرائیڈ کے لیے مفت"],
+hi:["स्क्रीनशॉट और स्क्रीन रिकॉर्डर","किसी भी ऐप से एक टैप में कैप्चर करें, रिकॉर्ड करें, एडिट करें और शेयर करें।","Google Play से डाउनलोड करें","रूट नहीं चाहिए","कोई वॉटरमार्क नहीं","समय की कोई सीमा नहीं","स्क्रीन कैप्चर के लिए ज़रूरी हर चीज़","एक टैप में स्क्रीनशॉट","फ़्लोटिंग बटन, नोटिफिकेशन, क्विक सेटिंग्स, विजेट या फ़ोन हिलाकर।","स्क्रॉलिंग स्क्रीनशॉट","लंबे पेज, चैट या लेख को एक ही इमेज में सेव करें।","एरिया कैप्चर","ड्रैग करके स्क्रीन का सिर्फ़ ज़रूरी हिस्सा कैप्चर करें।","आवाज़ के साथ स्क्रीन रिकॉर्डर","माइक्रोफ़ोन, इंटरनल ऑडियो या दोनों, 60 fps तक।","फेसकैम","रिकॉर्डिंग के दौरान फ्रंट कैमरा छोटी विंडो में दिखाएँ।","स्क्रीन पर ड्रॉ करें","रिकॉर्डिंग के दौरान ज़रूरी चीज़ें हाइलाइट करें।","फ़ोटो एडिटर","निजी जानकारी ब्लर करें, तीर, नंबर वाले स्टेप और टेक्स्ट जोड़ें, OCR से टेक्स्ट कॉपी करें।","वीडियो टूल","ट्रिम करें, कंप्रेस करें और क्लिप को GIF में बदलें।","सरल और निजी","न अकाउंट, न साइन-अप, न आपकी फ़ोटो का एक्सेस। आपके कैप्चर आपके डिवाइस पर ही रहते हैं।","यह कैसे काम करता है","ऐप खोलें और फ़्लोटिंग बटन चालू करें।","स्क्रीनशॉट के लिए टैप करें, मेन्यू खोलने के लिए दबाकर रखें।","प्रीव्यू से ही एडिट, ट्रिम और शेयर करें।","अभी शुरू करें","कुछ ऐप, जैसे बैंकिंग या स्ट्रीमिंग ऐप, अपने कंटेंट की सुरक्षा के लिए स्क्रीनशॉट और रिकॉर्डिंग ब्लॉक करते हैं।","Android के लिए मुफ़्त"],
+bn:["স্ক্রিনশট ও স্ক্রিন রেকর্ডার","যেকোনো অ্যাপ থেকে এক ট্যাপে ক্যাপচার, রেকর্ড, এডিট ও শেয়ার করুন।","Google Play থেকে নিন","রুট লাগে না","ওয়াটারমার্ক নেই","সময়ের সীমা নেই","স্ক্রিন ক্যাপচারের জন্য যা যা দরকার","এক ট্যাপে স্ক্রিনশট","ফ্লোটিং বাটন, নোটিফিকেশন, কুইক সেটিংস, উইজেট বা ফোন ঝাঁকিয়ে।","স্ক্রলিং স্ক্রিনশট","লম্বা পেজ, চ্যাট বা লেখা একটি ছবিতে সেভ করুন।","নির্দিষ্ট অংশ ক্যাপচার","টেনে স্ক্রিনের শুধু দরকারি অংশ ক্যাপচার করুন।","অডিওসহ স্ক্রিন রেকর্ডার","মাইক্রোফোন, ইন্টারনাল অডিও বা দুটোই, 60 fps পর্যন্ত।","ফেসক্যাম","রেকর্ডিংয়ের সময় সামনের ক্যামেরা ছোট উইন্ডোতে দেখান।","স্ক্রিনে আঁকুন","রেকর্ডিংয়ের সময় গুরুত্বপূর্ণ অংশ হাইলাইট করুন।","ফটো এডিটর","ব্যক্তিগত তথ্য ব্লার করুন, তীর, নম্বরযুক্ত ধাপ ও টেক্সট যোগ করুন, OCR দিয়ে টেক্সট কপি করুন।","ভিডিও টুল","ট্রিম, কম্প্রেস এবং ক্লিপকে GIF-এ রূপান্তর করুন।","সহজ ও ব্যক্তিগত","অ্যাকাউন্ট নেই, সাইন-আপ নেই, আপনার ছবিতে অ্যাক্সেস নেই। ক্যাপচার আপনার ডিভাইসেই থাকে।","যেভাবে কাজ করে","অ্যাপ খুলে ফ্লোটিং বাটন চালু করুন।","স্ক্রিনশট নিতে ট্যাপ করুন, মেনু খুলতে চেপে ধরুন।","প্রিভিউ থেকেই এডিট, ট্রিম ও শেয়ার করুন।","এখনই শুরু করুন","কিছু অ্যাপ, যেমন ব্যাংকিং বা স্ট্রিমিং অ্যাপ, তাদের কনটেন্ট সুরক্ষার জন্য স্ক্রিনশট ও রেকর্ডিং ব্লক করে।","Android-এর জন্য বিনামূল্যে"],
+id:["Screenshot & Perekam Layar","Tangkap, rekam, edit, dan bagikan dari aplikasi apa pun dengan satu ketukan.","Dapatkan di Google Play","Tanpa root","Tanpa watermark","Tanpa batas waktu","Semua yang Anda butuhkan untuk menangkap layar","Screenshot sekali ketuk","Tombol mengambang, notifikasi, setelan cepat, widget, atau goyangan.","Screenshot gulir","Simpan halaman, chat, atau artikel panjang menjadi satu gambar.","Tangkap area","Seret untuk menangkap bagian layar yang Anda perlukan saja.","Perekam layar dengan suara","Mikrofon, audio internal, atau keduanya, hingga 60 fps.","Facecam","Tampilkan kamera depan di jendela kecil saat merekam.","Coret di layar","Sorot hal penting saat merekam.","Editor foto","Buramkan info pribadi, tambahkan panah, langkah bernomor, dan teks, salin teks dengan OCR.","Alat video","Potong, kompres, dan ubah klip menjadi GIF.","Sederhana dan privat","Tanpa akun, tanpa daftar, tanpa akses ke foto Anda. Hasil tangkapan tetap di perangkat Anda.","Cara kerjanya","Buka aplikasi dan aktifkan tombol mengambang.","Ketuk untuk screenshot, tahan untuk membuka menu.","Edit, potong, dan bagikan langsung dari pratinjau.","Mulai sekarang","Beberapa aplikasi, seperti aplikasi perbankan atau streaming, memblokir screenshot dan perekaman untuk melindungi kontennya.","Gratis untuk Android"],
+ms:["Tangkapan Skrin & Perakam Skrin","Tangkap, rakam, edit dan kongsi daripada mana-mana aplikasi dengan satu ketikan.","Dapatkan di Google Play","Tanpa root","Tanpa tera air","Tanpa had masa","Semua yang anda perlukan untuk menangkap skrin","Tangkapan skrin satu ketikan","Butang terapung, pemberitahuan, tetapan pantas, widget atau goncangan.","Tangkapan skrin menatal","Simpan halaman, sembang atau artikel panjang sebagai satu imej.","Tangkapan kawasan","Seret untuk menangkap bahagian skrin yang anda perlukan sahaja.","Perakam skrin dengan bunyi","Mikrofon, audio dalaman atau kedua-duanya, sehingga 60 fps.","Facecam","Paparkan kamera hadapan dalam tetingkap kecil semasa merakam.","Lukis pada skrin","Serlahkan perkara penting semasa merakam.","Editor foto","Kaburkan maklumat peribadi, tambah anak panah, langkah bernombor dan teks, salin teks dengan OCR.","Alat video","Pangkas, mampatkan dan tukar klip kepada GIF.","Ringkas dan peribadi","Tanpa akaun, tanpa pendaftaran, tanpa akses kepada foto anda. Tangkapan kekal pada peranti anda.","Cara ia berfungsi","Buka aplikasi dan hidupkan butang terapung.","Ketik untuk tangkapan skrin, tekan lama untuk membuka menu.","Edit, pangkas dan kongsi terus daripada pratonton.","Mula sekarang","Sesetengah aplikasi, seperti aplikasi perbankan atau penstriman, menyekat tangkapan skrin dan rakaman untuk melindungi kandungannya.","Percuma untuk Android"],
+fil:["Screenshot at Screen Recorder","Mag-capture, mag-record, mag-edit at magbahagi mula sa kahit anong app sa isang tap.","Kunin sa Google Play","Walang root","Walang watermark","Walang limitasyon sa oras","Lahat ng kailangan mo para i-capture ang screen","Screenshot sa isang tap","Floating button, notification, Quick Settings, widget o pag-iling.","Scrolling screenshot","I-save ang mahabang page, chat o artikulo bilang isang larawan.","Region capture","I-drag para makuha lang ang bahagi ng screen na kailangan mo.","Screen recorder na may tunog","Mikropono, internal audio o pareho, hanggang 60 fps.","Facecam","Ipakita ang front camera sa maliit na window habang nagre-record.","Mag-drawing sa screen","I-highlight ang mahalaga habang nagre-record.","Photo editor","I-blur ang pribadong impormasyon, magdagdag ng arrows, may-numerong hakbang at text, kopyahin ang text gamit ang OCR.","Mga video tool","Mag-trim, mag-compress at gawing GIF ang mga clip.","Simple at pribado","Walang account, walang sign-up, walang access sa mga larawan mo. Nasa device mo lang ang mga capture.","Paano ito gumagana","Buksan ang app at i-on ang floating button.","I-tap para mag-screenshot, pindutin nang matagal para buksan ang menu.","Mag-edit, mag-trim at magbahagi mula mismo sa preview.","Magsimula na","May ilang app, gaya ng banking o streaming apps, na hinaharangan ang screenshot at recording para protektahan ang kanilang content.","Libre para sa Android"],
+vi:["Chụp màn hình & Quay màn hình","Chụp, quay, chỉnh sửa và chia sẻ từ mọi ứng dụng chỉ với một chạm.","Tải trên Google Play","Không cần root","Không chèn logo","Không giới hạn thời gian","Mọi thứ bạn cần để ghi lại màn hình","Chụp màn hình một chạm","Nút nổi, thông báo, ô Cài đặt nhanh, widget hoặc lắc máy.","Chụp cuộn trang","Lưu cả trang web, đoạn chat hay bài viết dài thành một ảnh.","Chụp một vùng","Kéo để chỉ chụp phần màn hình bạn cần.","Quay màn hình có tiếng","Micro, âm thanh trong máy hoặc cả hai, tối đa 60 fps.","Facecam","Hiển thị camera trước trong một cửa sổ nhỏ khi đang quay.","Vẽ lên màn hình","Nhấn mạnh nội dung quan trọng ngay trong lúc quay.","Chỉnh sửa ảnh","Làm mờ thông tin riêng tư, thêm mũi tên, số thứ tự, chữ và trích xuất chữ bằng OCR.","Công cụ video","Cắt, nén và chuyển đoạn video thành GIF.","Đơn giản và riêng tư","Không tài khoản, không đăng ký, không truy cập ảnh của bạn. Ảnh và video nằm ngay trên thiết bị.","Cách sử dụng","Mở ứng dụng và bật nút nổi.","Chạm để chụp màn hình, giữ để mở menu.","Chỉnh sửa, cắt và chia sẻ ngay từ thẻ xem trước.","Bắt đầu ngay","Một số ứng dụng, như ngân hàng hoặc xem phim trực tuyến, chặn chụp và quay màn hình để bảo vệ nội dung.","Miễn phí cho Android"],
+th:["จับภาพหน้าจอและบันทึกหน้าจอ","จับภาพ บันทึก แก้ไข และแชร์จากทุกแอปได้ในแตะเดียว","ดาวน์โหลดบน Google Play","ไม่ต้อง Root","ไม่มีลายน้ำ","ไม่จำกัดเวลา","ทุกอย่างที่คุณต้องการสำหรับการจับภาพหน้าจอ","แคปหน้าจอในแตะเดียว","ปุ่มลอย การแจ้งเตือน การตั้งค่าด่วน วิดเจ็ต หรือเขย่าเครื่อง","จับภาพหน้าจอแบบเลื่อน","บันทึกหน้าเว็บ แชท หรือบทความยาวๆ เป็นภาพเดียว","จับภาพเฉพาะส่วน","ลากเพื่อจับเฉพาะส่วนของหน้าจอที่ต้องการ","บันทึกหน้าจอพร้อมเสียง","ไมโครโฟน เสียงภายในเครื่อง หรือทั้งสองอย่าง สูงสุด 60 fps","Facecam","แสดงกล้องหน้าในหน้าต่างเล็กขณะบันทึก","วาดบนหน้าจอ","เน้นจุดสำคัญขณะบันทึก","แก้ไขรูปภาพ","เบลอข้อมูลส่วนตัว เพิ่มลูกศร ขั้นตอนแบบมีหมายเลข และข้อความ คัดลอกข้อความด้วย OCR","เครื่องมือวิดีโอ","ตัด บีบอัด และแปลงคลิปเป็น GIF","เรียบง่ายและเป็นส่วนตัว","ไม่ต้องมีบัญชี ไม่ต้องสมัคร ไม่เข้าถึงรูปภาพของคุณ ไฟล์ทั้งหมดอยู่ในอุปกรณ์ของคุณ","วิธีใช้งาน","เปิดแอปแล้วเปิดปุ่มลอย","แตะเพื่อจับภาพหน้าจอ แตะค้างเพื่อเปิดเมนู","แก้ไข ตัด และแชร์ได้จากหน้าตัวอย่าง","เริ่มใช้งานเลย","บางแอป เช่น แอปธนาคารหรือแอปสตรีมมิง จะบล็อกการจับภาพและการบันทึกหน้าจอเพื่อปกป้องเนื้อหา","ฟรีสำหรับ Android"],
+"zh-CN":["截图和录屏","在任何应用中一键截图、录屏、编辑和分享。","在 Google Play 下载","无需 Root","无水印","不限时长","截取屏幕所需的一切","一键截图","悬浮按钮、通知栏、快捷设置、小部件或摇一摇。","滚动截图","把长网页、聊天记录或文章保存为一张长图。","区域截图","拖动选择，只截取需要的部分。","带声音录屏","麦克风、系统内部声音或两者同时录制，最高 60 fps。","Facecam","录制时以小窗口显示前置摄像头。","屏幕涂鸦","录制时标出重点。","图片编辑","给隐私信息打码，添加箭头、编号步骤和文字，用 OCR 复制文字。","视频工具","剪辑、压缩，并把片段转换为 GIF。","简单且注重隐私","无需账号、无需注册、不访问您的照片。文件保存在您的设备上。","使用方法","打开应用并开启悬浮按钮。","点击即可截图，长按打开菜单。","在预览中直接编辑、剪辑和分享。","立即开始","部分应用（如银行或流媒体应用）为保护内容会禁止截图和录屏。","Android 免费下载"],
+"zh-TW":["螢幕截圖與螢幕錄影","在任何 App 中一鍵截圖、錄影、編輯和分享。","在 Google Play 下載","免 Root","無浮水印","不限時間","擷取螢幕所需的一切","一鍵截圖","懸浮按鈕、通知列、快速設定、小工具或搖一搖。","捲動截圖","把長網頁、聊天記錄或文章存成一張長圖。","區域截圖","拖曳選取，只擷取需要的部分。","含聲音的螢幕錄影","麥克風、內部音訊或兩者同時錄製，最高 60 fps。","Facecam","錄影時以小視窗顯示前置鏡頭。","螢幕塗鴉","錄影時標示重點。","相片編輯","將隱私資訊打馬賽克，加入箭頭、編號步驟和文字，用 OCR 複製文字。","影片工具","剪輯、壓縮，並把片段轉成 GIF。","簡單且重視隱私","免帳號、免註冊、不存取您的相片。檔案儲存在您的裝置上。","使用方式","開啟 App 並啟用懸浮按鈕。","輕觸即可截圖，長按開啟選單。","在預覽中直接編輯、剪輯和分享。","立即開始","部分 App（例如銀行或串流 App）為保護內容會禁止截圖和錄影。","Android 免費下載"],
+ja:["スクリーンショット＆画面録画","どのアプリからでもワンタップで撮影・録画・編集・共有。","Google Play で手に入れよう","ルート不要","透かしなし","時間制限なし","画面キャプチャに必要なすべてを","ワンタップでスクショ","フローティングボタン、通知、クイック設定、ウィジェット、端末を振る操作に対応。","スクロールスクリーンショット","長いページ、チャット、記事を1枚の画像に保存。","範囲指定キャプチャ","ドラッグして必要な部分だけを撮影。","音声付き画面録画","マイク、内部音声、またはその両方。最大 60 fps。","フェイスカメラ","録画中にフロントカメラを小さなウィンドウで表示。","画面に書き込み","録画中に大事なところを強調。","画像編集","個人情報のぼかし、矢印、番号付きステップ、テキストの追加、OCR で文字をコピー。","動画ツール","トリミング、圧縮、GIF 変換。","シンプルで安心","アカウント不要、登録不要、写真へのアクセスなし。キャプチャは端末内に保存されます。","使い方","アプリを開いてフローティングボタンをオンにします。","タップでスクショ、長押しでメニューを開きます。","プレビューからそのまま編集、トリミング、共有。","今すぐ始めよう","銀行アプリや動画配信アプリなど、一部のアプリはコンテンツ保護のためスクリーンショットと録画をブロックしています。","Android 向け・無料"],
+ko:["스크린샷 & 화면 녹화","어떤 앱에서든 한 번의 탭으로 캡처, 녹화, 편집, 공유하세요.","Google Play에서 받기","루팅 불필요","워터마크 없음","시간 제한 없음","화면 캡처에 필요한 모든 것","원탭 스크린샷","플로팅 버튼, 알림, 빠른 설정, 위젯 또는 흔들기.","스크롤 캡처","긴 페이지, 채팅, 기사를 한 장의 이미지로 저장하세요.","영역 캡처","드래그하여 필요한 부분만 캡처하세요.","소리 포함 화면 녹화","마이크, 내부 오디오 또는 둘 다, 최대 60 fps.","페이스캠","녹화 중 전면 카메라를 작은 창으로 표시합니다.","화면에 그리기","녹화 중 중요한 부분을 강조하세요.","사진 편집기","개인 정보 블러, 화살표, 번호 단계, 텍스트 추가, OCR로 텍스트 복사.","동영상 도구","자르기, 압축, GIF 변환.","간단하고 안전하게","계정 없음, 가입 없음, 사진 접근 없음. 캡처는 기기에 저장됩니다.","사용 방법","앱을 열고 플로팅 버튼을 켭니다.","탭하면 스크린샷, 길게 누르면 메뉴가 열립니다.","미리보기에서 바로 편집하고 자르고 공유하세요.","지금 시작하세요","은행 앱이나 스트리밍 앱 등 일부 앱은 콘텐츠 보호를 위해 스크린샷과 녹화를 차단합니다.","Android용 무료"]
+};
+
+function norm(c){
+  if(!c)return null;c=c.replace("_","-");var l=c.toLowerCase();
+  if(l==="iw"||l.indexOf("he")===0)return "he";
+  if(l==="in"||l.indexOf("id")===0)return "id";
+  if(l==="tl"||l.indexOf("fil")===0)return "fil";
+  if(l.indexOf("zh")===0)return /tw|hk|mo|hant/.test(l)?"zh-TW":"zh-CN";
+  var b=l.split("-")[0];return T[b]?b:null;
+}
+function pick(){
+  var q=new URLSearchParams(location.search).get("lang"),s=null;
+  try{s=localStorage.getItem("cs_lang")}catch(e){}
+  var list=[q,s].concat(navigator.languages||[navigator.language]);
+  for(var i=0;i<list.length;i++){var n=norm(list[i]);if(n)return n}
+  return "en";
+}
+function apply(l){
+  var t=T[l]||T.en,d=document.documentElement;
+  d.lang=l;d.dir=RTL[l]?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(function(el){el.textContent=t[+el.dataset.i]||T.en[+el.dataset.i]});
+  document.title="Capture Screen – "+t[0];
+  var m=document.querySelector('meta[name="description"]');if(m)m.content=t[0]+". "+t[1];
+  var hl=l==="he"?"iw":l;
+  document.querySelectorAll("a.play").forEach(function(a){a.href=PLAY+"&hl="+hl});
+  document.getElementById("lang").value=l;
+}
+var sel=document.getElementById("lang");
+Object.keys(NAMES).forEach(function(k){var o=document.createElement("option");o.value=k;o.textContent=NAMES[k];sel.appendChild(o)});
+sel.addEventListener("change",function(){try{localStorage.setItem("cs_lang",sel.value)}catch(e){}apply(sel.value)});
+document.getElementById("yr").textContent=new Date().getFullYear();
+apply(pick());
+</script>
+</body>
+</html>
